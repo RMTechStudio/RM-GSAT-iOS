@@ -52,7 +52,7 @@ struct ScoresView: View {
             }
             .onDelete { idx in
                 let sorted = sortedDesc
-                idx.forEach { store.scores.removeAll { $0.id == sorted[$0].id } }
+                idx.forEach { i in store.scores.removeAll { $0.id == sorted[i].id } }
             }
         }
     }
