@@ -20,8 +20,12 @@ jobs:
             SRC=$(dirname "$INNER")
           fi
           echo "Source dir: $SRC"
+          echo '---BUILD.YML START---'
+          cat "$SRC/.github/workflows/build.yml"
+          echo '---BUILD.YML END---'
+          rm -rf "$SRC/.github"
           cp -a "$SRC"/. ./
-          rm -f rm-gsat-ios.zip .github/workflows/bootstrap-unzip.yml
+          rm -f rm-gsat-ios.zip
           rm -rf __MACOSX
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
