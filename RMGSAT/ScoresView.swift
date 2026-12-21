@@ -5,6 +5,10 @@ struct ScoresView: View {
     @EnvironmentObject var store: Store
     @State private var showingAdd = false
     @State private var filter: Subject = .mathA
+    private    var    rows:    [ScoreRecord]    {
+                store.scores.filter    {    $0.subject    ==    filter    }.sorted    {    $0.date    <    $1.date    }
+    }
+    
 
     var body: some View {
         NavigationStack {
@@ -13,16 +17,14 @@ struct ScoresView: View {
                     Picker("科目", selection: $filter) {
                         ForEach(Subject.allCases) { Text($0.rawValue).tag($0) }
                     }.pickerStyle(.segmented)
-                    let rows = store.scores.filter { $0.subject == filter }
-                        .sorted { $0.date < $1.date }
-                    if rows.isEmpty {
+                   if rows.isEmpty {
                         Text("還沒有\(filter.rawValue)紀錄，寫完一回就填進來。")
                             .foregroundStyle(.secondary)
                     } else {
                         Chart {
                             ForEach(rows) { r in
                                 LineMark(x: .value("日期", r.date),
-                                         y: .value("估算級分", filter.estimatedLevel(raw: r.rawScore)))
+                                        y: .value("估算級分", filter.estimatedLevel(raw: r.rawScore)))
                                 PointMark(x: .value("日期", r.date),
                                           y: .value("估算級分", filter.estimatedLevel(raw: r.rawScore)))
                             }
